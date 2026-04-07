@@ -11,12 +11,13 @@
         h2 { color: #2980b9; margin-top: 30px; }
         .permission-box { background: #e8f4fd; padding: 15px; border-left: 5px solid #3498db; margin: 10px 0; }
         footer { text-align: center; margin-top: 40px; font-size: 0.9em; color: #7f8c8d; }
+        .dynamic-date { font-weight: bold; color: #e67e22; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Privacy Policy</h1>
-        <p>Last Updated: April 2026</p>
+        <p>Last Updated: <span id="last-updated" class="dynamic-date"></span></p>
         <p>This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our <strong>GPS Camera</strong> application.</p>
 
         <h2>1. Information Collection and Use</h2>
@@ -30,8 +31,12 @@
             <strong>Camera:</strong> Used to capture photos within the app so that the GPS data can be overlaid in real-time.
         </div>
 
-      <div class="permission-box">
+        <div class="permission-box">
             <strong>Storage (Read/Write):</strong> Used to save the processed photos to your device gallery and to access existing photos if you choose to edit them.
+        </div>
+
+        <div class="permission-box">
+            <strong>Notifications:</strong> Used to provide updates, confirm when a photo has been successfully saved, or notify you when rewarded features are ready to use.
         </div>
 
         <h2>2. Data Handling</h2>
@@ -50,7 +55,22 @@
     </div>
 
     <footer>
-        &copy; 2026 GPS Camera Team
+        &copy; <span id="current-year"></span> GPS Camera Team
     </footer>
+
+    <script>
+        // Automatic Year Update
+        const yearSpan = document.getElementById('current-year');
+        const lastUpdatedSpan = document.getElementById('last-updated');
+        
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const options = { month: 'long', year: 'numeric' };
+        const formattedDate = now.toLocaleDateString('en-US', options);
+
+        // Injecting into HTML
+        yearSpan.textContent = currentYear;
+        lastUpdatedSpan.textContent = formattedDate;
+    </script>
 </body>
 </html>
